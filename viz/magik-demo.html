@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAGIk Visualization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #141310; --muted: #58544B; --soft: #D3CEC3; --accent: #B03A0C; --bg: #F8F6F1;
+    --grid: #E8E4DB;
+  }
+  html.night {
+    --ink: #ECEBE6; --muted: #A3A29B; --soft: #3A3A36; --accent: #F2814A; --bg: #121211;
+    --grid: #20201E;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 48px 16px;
+    color: var(--ink); background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    font: 13px/1.5 "JetBrains Mono", ui-monospace, monospace;
+  }
+  main { max-width: 960px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; gap: 16px; }
+  h1 { font-size: 14px; font-weight: 500; margin: 0; }
+  button {
+    font: inherit; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--ink); padding: 4px 10px; cursor: pointer;
+  }
+  .viz { aspect-ratio: 16 / 8; width: 100%; border: 1px solid var(--ink); background: var(--bg); }
+  p { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>MAGIk / k-coverage + connectivity GA</h1>
+    <button id="theme" type="button">night</button>
+  </header>
+  <div class="viz" id="viz"></div>
+  <p>Each generation mutates copies of the single best layout; any better copy replaces it immediately. Mutation starts at 5% and steps down over the run.</p>
+</main>
+<script src="magik-viz.js"></script>
+<script>
+  mountMagikViz(document.getElementById('viz'), { k: 2 });
+  document.getElementById('theme').addEventListener('click', function () {
+    var night = document.documentElement.classList.toggle('night');
+    this.textContent = night ? 'day' : 'night';
+  });
+</script>
+</body>
+</html>

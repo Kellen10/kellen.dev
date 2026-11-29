@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMAMCS Illustration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #141310; --muted: #58544B; --soft: #D3CEC3; --accent: #B03A0C; --bg: #F8F6F1;
+    --grid: #E8E4DB;
+  }
+  html.night {
+    --ink: #ECEBE6; --muted: #A3A29B; --soft: #3A3A36; --accent: #F2814A; --bg: #121211;
+    --grid: #20201E;
+  }
+  body {
+    margin: 0; padding: 32px 16px; background: var(--bg); color: var(--ink);
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px;
+  }
+  main { max-width: 880px; margin: 0 auto; }
+  .bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  button {
+    font: inherit; color: var(--ink); background: transparent;
+    border: 1px solid var(--ink); padding: 4px 10px; cursor: pointer;
+  }
+  .viz {
+    aspect-ratio: 16 / 8; width: 100%;
+    border: 1px solid var(--ink);
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  p { color: var(--muted); max-width: 64ch; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar">
+    <span>SMAMCS &mdash; mobile k-coverage</span>
+    <button id="theme" type="button">night</button>
+  </div>
+  <div class="viz" id="smamcs"></div>
+  <p>Heuristic illustration of the goal, not the trained MAPPO policy: sensors start clumped and spread out
+    until every sample point is covered by at least k = 2 sensors.</p>
+</main>
+<script src="smamcs-viz.js"></script>
+<script>
+  mountSmamcsViz(document.getElementById('smamcs'));
+  var btn = document.getElementById('theme');
+  btn.addEventListener('click', function () {
+    var night = document.documentElement.classList.toggle('night');
+    btn.textContent = night ? 'day' : 'night';
+  });
+</script>
+</body>
+</html>
