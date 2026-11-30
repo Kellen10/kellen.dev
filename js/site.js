@@ -15,7 +15,7 @@
       author: 'Neal Stephenson',
       year: 1992,
       cover: 'images/books/snow-crash.jpg',
-      note: 'The main character is named Hiro Protagonist. He delivers pizza for the Mafia and fights with a katana in the Metaverse. Nuff said.'
+      note: 'The main character is named Hiro Protagonist. He delivers pizza for the Mafia and fights with a katana in the Metaverse. ’Nuff said.'
     }
   ];
 
